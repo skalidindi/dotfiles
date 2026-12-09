@@ -1,6 +1,7 @@
 # Homebrew Cask applications
 cask "1password"
 cask "1password-cli"
+cask "anomalyco/tap/hex"
 cask "alcove"
 cask "brave-browser"
 cask "bruno"
@@ -33,6 +34,7 @@ cask "tradingview"
 cask "whatsapp"
 
 # Homebrew formulae
+brew "rawnly/amber/amber-rex"
 brew "awscli"
 brew "gh-dash"
 brew "googleworkspace-cli"
