@@ -49,8 +49,5 @@ path_append "$HOME/.antigravity/antigravity/bin"
 path_append "$HOME/xp-env/bin"
 path_append "$HOME/.lmstudio/bin"
 
-# Rex sets REX_BIN_DIR to its bundled CLI directory.
-[ -n "$REX_BIN_DIR" ] && path_prepend "$REX_BIN_DIR"
-
 export PATH
 unset -f path_append path_prepend
