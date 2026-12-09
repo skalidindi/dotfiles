@@ -41,3 +41,7 @@ if amber_path then
 else
   rex.log("warn", "amber: amber.lua not found; run `brew install rawnly/amber/amber-rex`")
 end
+
+-- Rex agent kit: Agent Wall and New Claude (pinned in home-manager/modules/files.nix)
+require("agent-kit.wall"){ key = "cmd+shift+a" }
+require("agent-kit.new-claude"){ key = "cmd+shift+c" }

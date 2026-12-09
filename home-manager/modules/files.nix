@@ -1,3 +1,9 @@
+let
+  rexAgentKit = builtins.fetchGit {
+    url = "https://github.com/theJiawen/rex-agent-kit";
+    rev = "162640e98c6aa7eb42a789c0034b84cdbf15d696";
+  };
+in
 {
   xdg.configFile = {
     "starship.toml" = {
@@ -7,6 +13,11 @@
 
     "rex/init.lua" = {
       source = ../../config/rex/init.lua;
+      force = true;
+    };
+
+    "rex/agent-kit" = {
+      source = "${rexAgentKit}/lua";
       force = true;
     };
 
@@ -101,6 +112,11 @@
 
     ".zsh.d/_flamegraph" = {
       source = ../../config/zsh/.zsh.d/_flamegraph;
+      force = true;
+    };
+
+    ".local/bin/rex-wall" = {
+      source = "${rexAgentKit}/bin/rex-wall";
       force = true;
     };
 
