@@ -5,6 +5,11 @@
       force = true;
     };
 
+    "rex/init.lua" = {
+      source = ../../config/rex/init.lua;
+      force = true;
+    };
+
     "zellij" = {
       source = ../../config/zellij;
       recursive = true;
