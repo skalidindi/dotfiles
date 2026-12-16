@@ -106,10 +106,10 @@ printf 'sudo %s\n' "$*" >>"$BOOTSTRAP_COMMAND_LOG"
 exec "$@"
 EOF
 
-cat >"$sandbox/bin/gpg" <<'EOF'
+cat >"$sandbox/bin/op" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
-printf 'gpg %s\n' "$*" >>"$BOOTSTRAP_COMMAND_LOG"
+printf 'op %s\n' "$*" >>"$BOOTSTRAP_COMMAND_LOG"
 printf 'test material\n'
 EOF
 
@@ -170,7 +170,7 @@ assert_log_order \
   'volta install node@24' \
   'volta install npm@11' \
   'configure-oss-git' \
-  'gpg --decrypt '
+  'op inject '
 assert_darwin_activation_precedes_every_brew_command oss-aarch64-darwin
 
 : >"$command_log"
@@ -232,7 +232,7 @@ assert_log_order \
   'volta install node@24' \
   'volta install npm@11' \
   'configure-oss-git' \
-  'gpg --decrypt ' \
+  'op inject ' \
   'brew update' \
   'brew upgrade'
 assert_darwin_activation_precedes_every_brew_command oss-aarch64-darwin

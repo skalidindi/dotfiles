@@ -21,9 +21,14 @@ Bootstrap installs Nix when it is absent and activates the Nix/Darwin target
 for the current Mac architecture first. It then installs Homebrew when needed,
 applies the Brewfile, installs mutable agent CLIs, and restores the local agent
 and Git integration. If Nix installation or Nix/Darwin activation fails,
-bootstrap stops before any Homebrew package mutation. If
-`env/.env-secrets.gpg` exists, it also decrypts that file atomically into the
-ignored `$HOME/.env-secrets` file.
+bootstrap stops before any Homebrew package mutation. It also fills
+`env/env-secrets.tpl` with `op inject` and writes the result atomically to the
+ignored `$HOME/.env-secrets` file. The template holds only `op://` references;
+each value is an API Credential item in the 1Password Private vault, named
+after its variable. The 1Password desktop app must have
+Settings > Developer > Integrate with 1Password CLI turned on. To add a secret,
+create the item in 1Password, add a line to the template, and rerun
+`scripts/secrets`.
 
 The Nix installer can complete before its profile is visible to the current
 shell. Bootstrap checks the standard Nix profile directly, but if Nix is still
