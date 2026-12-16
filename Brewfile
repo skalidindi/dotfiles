@@ -36,7 +36,6 @@ cask "whatsapp"
 # Homebrew formulae
 brew "rawnly/amber/amber-rex"
 brew "awscli"
-brew "gh-dash"
 brew "googleworkspace-cli"
 brew "helm"
 brew "hunk"
