@@ -82,5 +82,10 @@ launch = "com.tinyspeck.slackmacgap"
 workspace = 5
 launch = "com.apple.mail"
 
+[[workspaces]]
+workspace = 6
+launch = "com.apple.finder"
+monitor = "main"
+
 [labs]
 window_overlay = true
