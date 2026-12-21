@@ -1,0 +1,63 @@
+# Spaceman configuration.
+version = 1
+
+[settings]
+
+[settings.gaps]
+inner = 4
+top = 4
+bottom = 4
+left = 4
+right = 4
+
+[[rules]]
+bundle_id = "com.tinyspeck.slackmacgap"
+action = "route"
+workspace = 4
+
+[[rules]]
+bundle_id = "com.superlogical.rex"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "com.todesktop.230313mzl4w4u92"
+action = "route"
+workspace = 3
+
+[[rules]]
+bundle_id = "com.apple.MobileSMS"
+action = "route"
+workspace = 4
+
+[[rules]]
+bundle_id = "com.openai.codex"
+action = "route"
+workspace = 2
+
+[[rules]]
+bundle_id = "com.apple.mail"
+action = "route"
+workspace = 5
+
+[[rules]]
+bundle_id = "com.apple.Notes"
+action = "route"
+workspace = 5
+
+[[rules]]
+bundle_id = "com.google.Chrome"
+action = "route"
+workspace = 1
+
+[[workspaces]]
+workspace = 1
+launch = "com.google.Chrome"
+
+[[workspaces]]
+workspace = 2
+launch = "com.superlogical.rex"
+
+[[workspaces]]
+workspace = 3
+launch = "com.todesktop.230313mzl4w4u92"

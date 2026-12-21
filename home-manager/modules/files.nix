@@ -1,3 +1,5 @@
+{ lib, pkgs, ... }:
+
 let
   rexAgentKit = builtins.fetchGit {
     url = "https://github.com/theJiawen/rex-agent-kit";
@@ -135,6 +137,11 @@ in
     ".local/bin/zrun" = {
       source = ../../scripts/bin/zrun;
       executable = true;
+      force = true;
+    };
+  } // lib.optionalAttrs pkgs.stdenv.isDarwin {
+    "Library/Application Support/Spaceman/config.toml" = {
+      source = ../../config/spaceman/config.toml;
       force = true;
     };
   };
