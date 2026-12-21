@@ -2,6 +2,8 @@
 version = 1
 
 [settings]
+single_window_max_width = 1680
+trackpad_swipe = false
 
 [settings.gaps]
 inner = 4
@@ -50,6 +52,16 @@ bundle_id = "com.google.Chrome"
 action = "route"
 workspace = 1
 
+[[rules]]
+bundle_id = "com.jetbrains.intellij"
+action = "route"
+workspace = 3
+
+[[rules]]
+bundle_id = "com.apple.finder"
+action = "route"
+workspace = 6
+
 [[workspaces]]
 workspace = 1
 launch = "com.google.Chrome"
@@ -61,3 +73,14 @@ launch = "com.superlogical.rex"
 [[workspaces]]
 workspace = 3
 launch = "com.todesktop.230313mzl4w4u92"
+
+[[workspaces]]
+workspace = 4
+launch = "com.tinyspeck.slackmacgap"
+
+[[workspaces]]
+workspace = 5
+launch = "com.apple.mail"
+
+[labs]
+window_overlay = true
