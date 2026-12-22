@@ -28,7 +28,6 @@ cask "numi"
 cask "raycast"
 cask "slack"
 cask "spotify"
-cask "tableplus"
 cask "tradingview"
 cask "whatsapp"
 
