@@ -2,8 +2,7 @@
 version = 1
 
 [settings]
-update_channel = "dev"
-single_window_max_width = 1680
+update_channel = "stable"
 trackpad_swipe = false
 
 [settings.gaps]
@@ -82,7 +81,7 @@ launch = "com.todesktop.230313mzl4w4u92"
 
 [[workspaces]]
 workspace = 4
-launch = ["com.tinyspeck.slackmacgap", "com.apple.mail", "com.apple.MobileSMS"]
+launch = "com.tinyspeck.slackmacgap"
 
 [[workspaces]]
 workspace = 5
