@@ -126,10 +126,20 @@ nix --extra-experimental-features 'nix-command flakes' flake check
 bash tests/home-manager.sh
 ```
 
-Apply the current architecture configuration when validating a real macOS home:
+Apply the current architecture configuration when validating a real macOS home.
+Once nix-darwin is installed, use its own `darwin-rebuild`, which resets `HOME`
+for root itself:
 
 ```bash
-sudo env NIX_CONFIG="extra-experimental-features = nix-command flakes" \
+sudo darwin-rebuild switch --flake '.#oss-aarch64-darwin'
+```
+
+On a machine without nix-darwin, `scripts/bootstrap` runs the same activation
+through `nix run`. macOS `sudo` keeps your `HOME`, so that form must pass root's
+home explicitly or Nix warns that `$HOME` is not owned by you:
+
+```bash
+sudo env HOME=/var/root NIX_CONFIG="extra-experimental-features = nix-command flakes" \
   nix run '.#darwin-rebuild' -- switch --flake '.#oss-aarch64-darwin'
 ```
 
