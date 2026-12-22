@@ -41,12 +41,6 @@ in
       force = true;
     };
 
-    "ghostty" = {
-      source = ../../config/ghostty;
-      recursive = true;
-      force = true;
-    };
-
     "lazygit" = {
       source = ../../config/lazygit;
       recursive = true;

@@ -232,7 +232,6 @@ while IFS='|' read -r target source; do
   assert_source_mapping "$xdg_sources" "$target" "$root_dir/$source"
 done <<'EOF'
 fastfetch|config/fastfetch
-ghostty|config/ghostty
 git/.gitconfig.common|config/git/.gitconfig.common
 git/ignore|config/git/ignore
 herdr|config/herdr
