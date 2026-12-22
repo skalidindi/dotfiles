@@ -139,10 +139,15 @@ in
       executable = true;
       force = true;
     };
-  } // lib.optionalAttrs pkgs.stdenv.isDarwin {
-    "Library/Application Support/Spaceman/config.toml" = {
-      source = ../../config/spaceman/config.toml;
-      force = true;
-    };
   };
+
+  # Spaceman's Settings UI rewrites config.toml atomically, so it must be a
+  # writable copy, not a read-only symlink into the Nix store.
+  home.activation.spacemanConfig = lib.mkIf pkgs.stdenv.isDarwin
+    (lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      dir="$HOME/Library/Application Support/Spaceman"
+      ${pkgs.coreutils}/bin/mkdir -p "$dir"
+      ${pkgs.coreutils}/bin/rm -f "$dir/config.toml"
+      ${pkgs.coreutils}/bin/install -m 0644 ${../../config/spaceman/config.toml} "$dir/config.toml"
+    '');
 }

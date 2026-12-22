@@ -268,7 +268,6 @@ done <<'EOF'
 .zsh.d/_flamegraph|config/zsh/.zsh.d/_flamegraph
 .zsh_plugins.txt|config/zsh/.zsh_plugins.txt
 .zshrc|config/zsh/.zshrc
-Library/Application Support/Spaceman/config.toml|config/spaceman/config.toml
 EOF
 
 lock_activation="$({
